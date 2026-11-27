@@ -34,6 +34,9 @@ debian_sources_backup_unowned() {
       dpkg-query -S -- "${file_name}" >/dev/null 2>&1 || query_rc="$?"
       if [ "${query_rc}" = "1" ]; then
          mv --backup=numbered --no-target-directory --verbose -- "${file_name}" "${backup_name}"
+      elif [ "${query_rc}" != "0" ]; then
+         ## dpkg-query failed, leave do-once unset so this is retried later.
+         return 0
       fi
    fi
 
